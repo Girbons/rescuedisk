@@ -1,0 +1,28 @@
+[package]
+name        = "rescudedisk"
+version     = "0.1.0"
+edition     = "2021"
+description = "High-performance data recovery for macOS"
+
+[[bin]]
+name = "rescudedisk"
+path = "src/main.rs"
+ 
+[[bin]]
+name = "jpeg_repair"
+path = "src/jpeg_repair.rs"
+
+[dependencies]
+rayon       = "1.10"
+memchr      = "2.7"
+md5         = "0.7"
+clap        = { version = "4", features = ["derive"] }
+crossbeam   = "0.8"
+libc = "0.2"
+
+[profile.release]
+opt-level   = 3
+lto         = true      
+codegen-units = 1       
+panic       = "abort"   
+strip       = true      
